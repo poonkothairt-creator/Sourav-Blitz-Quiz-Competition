@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sourav Blitz Quiz Competition - MATHS MEGA QUIZ 2026</title>
+<style>
+:root{--navy:#101b45;--blue:#2457d6;--cyan:#05b9d2;--gold:#f5b52e;--bg:#eef3ff;--ink:#17213b;--muted:#64748b;--green:#13834a;--red:#c43131}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background-color:#edf5ff;
+ background-image:
+  radial-gradient(circle at 12% 12%,rgba(34,211,238,.22),transparent 25%),
+  radial-gradient(circle at 88% 30%,rgba(99,102,241,.16),transparent 28%),
+  linear-gradient(rgba(37,99,235,.055) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(37,99,235,.055) 1px,transparent 1px),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='240' viewBox='0 0 340 240'%3E%3Cg fill='%232457d6' fill-opacity='.075' font-family='Arial,sans-serif' font-weight='700'%3E%3Ctext x='18' y='55' font-size='31'%3E%E2%88%91%3C/text%3E%3Ctext x='112' y='94' font-size='25'%3E%E2%88%9A%3C/text%3E%3Ctext x='235' y='45' font-size='27'%3E%CF%80%3C/text%3E%3Ctext x='35' y='175' font-size='24'%3Ex%C2%B2%3C/text%3E%3Ctext x='170' y='195' font-size='30'%3E%C3%B7%3C/text%3E%3Ctext x='270' y='145' font-size='25'%3E%25%3C/text%3E%3Ctext x='215' y='235' font-size='23'%3E%E2%88%AB%3C/text%3E%3C/g%3E%3C/svg%3E");
+ background-size:auto,auto,28px 28px,28px 28px,340px 240px;
+ background-attachment:fixed;
+ font-family:system-ui,Arial,sans-serif;color:var(--ink);min-height:100vh
+}
+header{background:linear-gradient(110deg,#101b45,#1d4ed8 70%,#0891b2);color:white;text-align:center;padding:25px 15px;position:relative;overflow:hidden}
+header:after{content:"∑  √  π  ÷  ×  %";position:absolute;opacity:.12;font-size:58px;right:2%;bottom:-12px;letter-spacing:12px}
+header h1{margin:0;font-size:clamp(26px,5vw,43px);letter-spacing:1px}header p{margin:7px 0 0;color:#dbeafe}
+main{max-width:1180px;margin:22px auto;padding:0 14px 40px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{background:#dbeafe;color:#17316d}.tab.active{background:var(--navy);color:white}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:17px}.panel{background:white;border:1px solid #e3eaf8;border-radius:18px;padding:19px;box-shadow:0 9px 30px #1e3a8a12;margin-bottom:16px}
+h2{font-size:20px;color:var(--navy);margin:0 0 14px}h3{margin:15px 0 8px;color:var(--navy)}
+label{display:block;font-weight:700;margin:11px 0 6px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;background:white;color:var(--ink)}
+textarea{min-height:65px;resize:vertical}
+button{border:0;border-radius:11px;padding:11px 15px;font-weight:750;font-size:14px;cursor:pointer;background:var(--blue);color:white;transition:.15s}
+button:hover{filter:brightness(1.07);transform:translateY(-1px)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.secondary{background:#e2e8f0;color:#172554}.gold{background:var(--gold);color:#392500}.danger{background:#fee2e2;color:#991b1b}.dark{background:var(--navy)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.start-button{min-height:54px;min-width:170px;padding:14px 22px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;pointer-events:auto;position:relative;z-index:2}@media(hover:none){button:hover{filter:none;transform:none}}.hint,.muted{font-size:12px;color:var(--muted);line-height:1.55}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.chip{background:#e0f2fe;color:#075985;border-radius:30px;padding:7px 10px;font-size:12px;font-weight:750}
+.stats{display:flex;gap:9px}.stat{flex:1;background:#eff6ff;border-radius:12px;padding:11px;text-align:center}.stat b{display:block;font-size:23px;color:#1d4ed8}.stat span{font-size:11px;color:var(--muted)}
+.leader{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #e7edf7}.rank{font-weight:900;color:#1d4ed8}.pts{font-weight:850;color:#087c5a}.small{font-size:11px;color:var(--muted)}
+.hidden{display:none!important}.player-preview{margin-top:10px}.game-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:750;color:#53627d;font-size:13px}
+.progress{height:9px;background:#e5eaf4;border-radius:20px;overflow:hidden;margin:12px 0 18px}.bar{height:100%;background:linear-gradient(90deg,#2563eb,#06b6d4);width:0;transition:width .3s}
+.timer-wrap{display:flex;align-items:center;gap:9px}.timer{width:44px;height:44px;border:4px solid #bfdbfe;border-radius:50%;display:grid;place-items:center;color:#1d4ed8;font-weight:900;font-size:19px}.timer.urgent{border-color:#ef4444;color:#dc2626;animation:pulse .6s infinite alternate}
+@keyframes pulse{to{transform:scale(1.08);box-shadow:0 0 0 6px #fecaca}}
+.question{font-size:clamp(20px,3vw,27px);font-weight:850;line-height:1.35;margin:17px 0}.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.option{min-height:58px;text-align:left;background:#eff6ff;color:#14244b;border:2px solid transparent;font-size:15px}.option.correct{background:#dcfce7;border-color:#16a34a}.option.wrong{background:#fee2e2;border-color:#ef4444}
+#feedback{min-height:26px;font-weight:800;margin-top:12px}.barline{height:1px;background:#e5eaf4;margin:14px 0}
+.winner{background:linear-gradient(135deg,#fff7d6,#fff);border:2px solid #f5c34d;text-align:center;padding:24px;border-radius:18px}.winner .cup{font-size:58px}.winner h2{font-size:27px}.podium{display:flex;justify-content:center;align-items:end;gap:9px;margin:20px auto 8px;max-width:440px}.pod{width:31%;border-radius:12px 12px 0 0;padding:10px 5px 12px;background:#e2e8f0;font-weight:800}.pod.first{height:130px;background:#fde68a}.pod.second{height:100px;background:#dbeafe}.pod.third{height:80px;background:#fed7aa}
+.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:9px;border-bottom:1px solid #e5eaf4}th{color:#475569;background:#f8fafc}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.options{grid-template-columns:1fr}.panel{padding:15px}}
+@media print{header,.tabs,button{display:none!important}body{background:white}.panel{box-shadow:none}}
+
+
+
+#resultSharePicker{position:fixed;inset:0;z-index:100000;background:#0f172acc;display:none;align-items:center;justify-content:center;padding:18px}
+#resultSharePicker.show{display:flex}
+#resultSharePicker .shareCard{width:min(430px,100%);background:#fff;border-radius:20px;padding:22px;box-shadow:0 18px 55px #0005}
+#resultSharePicker .shareChoice{width:100%;display:flex;align-items:center;gap:13px;text-align:left;background:#e9fff1;color:#075b31;border:1px solid #b7edca;padding:15px;border-radius:14px;font-size:15px;margin-top:14px}
+#resultSharePicker .waIcon{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:white;font-size:25px;flex-shrink:0}
+</style></head>
+<body>
+
+<header><h1>⚡ SOURAV BLITZ QUIZ COMPETITION ⚡</h1><p style="font-size:clamp(19px,3.5vw,27px);font-weight:900;letter-spacing:1px;color:#fde68a;margin-top:9px">MATHS MEGA QUIZ 2026</p><p>Grades 1–8 • Fast minds • Big wins • One champion!</p></header>
+<main>
+<nav class="tabs">
+<button class="tab active" data-tab="competition">🎮 Competition</button>
+<button class="tab" data-tab="admin">🛠️ Admin question bank</button>
+</nav>
+<section id="competition" class="tabpage">
+<div class="grid"><div>
+<div class="panel" id="setup">
+<h2>🎮 Register one player</h2>
+<label for="pname">Player name</label><input id="pname" maxlength="28" placeholder="Enter participant name">
+<label for="pgrade">Grade</label><select id="pgrade"><option value="1">Grade 1</option><option value="2">Grade 2</option><option value="3">Grade 3</option><option value="4">Grade 4</option><option value="5">Grade 5</option><option value="6">Grade 6</option><option value="7">Grade 7</option><option value="8">Grade 8</option></select>
+<p class="hint"><b>Questions:</b> Every player answers all 15 easy questions.</p>
+<label for="seconds">Time per question</label><select id="seconds"><option value="10">10 seconds</option><option value="15" selected>15 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option></select>
+<div class="actions"><button type="button" class="gold start-button" id="start" aria-label="Start the quiz">Start Quiz ▶</button><button class="secondary" id="fullscreen">⛶ Full screen</button></div>
+<p class="hint">Players can start only one quiz attempt per browser. The admin can replay without a limit while signed in to the Admin question bank.</p>
+</div>
+<div class="panel hidden" id="game">
+<div class="game-top"><span id="playerNow"></span><span id="qNow"></span><span class="timer-wrap"><span>TIME</span><span id="clock" class="timer">15</span></span></div>
+<div class="progress"><div id="progress" class="bar"></div></div>
+<div id="qtext" class="question"></div><div id="opts" class="options"></div><div id="feedback"></div>
+<div class="actions"><button id="next" disabled>Next →</button><button class="secondary" id="soundToggle">🔊 Sound on</button></div>
+</div>
+<div class="panel hidden" id="finish">
+<div class="winner"><div class="cup">🏆</div><h2>ATTEMPT OVER</h2><p id="winnerText"></p><div id="podium" class="podium"></div><p class="hint">Your quiz attempt is over. Share your result, then close this website. You cannot start another attempt in this browser.</p></div>
+<div class="actions"><button class="gold" id="shareResult">📤 Share My Result</button></div><p id="shareStatus" class="hint" aria-live="polite"></p>
+</div>
+</div>
+<aside><div class="panel"><h2>📜 Competition rules</h2><ul class="hint" style="padding-left:19px;line-height:1.9"><li>Players get one attempt per browser/device.</li><li>Admin can replay from the password-protected Admin Question Bank.</li><li>Correct answer = 10 points.</li><li>Wrong or timed-out answer = 0 points.</li><li>Each player uses their own device.</li><li>Only the admin can open the question bank.</li></ul></div></aside></div>
+</section>
+<section id="admin" class="tabpage hidden">
+<div class="panel"><h2>🛠️ Admin question bank</h2><p class="hint">Private admin area. Enter the admin password to add, edit, or delete questions. While signed in here, the admin can also replay the quiz without an attempt limit.</p><div class="actions"><button class="secondary" id="adminLogout">Admin logout</button></div>
+<label for="agrade">Grade</label><select id="agrade"><option value="1">Grade 1</option><option value="2">Grade 2</option><option value="3">Grade 3</option><option value="4">Grade 4</option><option value="5">Grade 5</option><option value="6">Grade 6</option><option value="7">Grade 7</option><option value="8">Grade 8</option></select>
+<label for="questionInput">Question</label><textarea id="questionInput" placeholder="Type your question here"></textarea>
+<div class="grid" style="grid-template-columns:1fr 1fr">
+<div><label for="a1">Option A</label><input id="a1"></div><div><label for="a2">Option B</label><input id="a2"></div><div><label for="a3">Option C</label><input id="a3"></div><div><label for="a4">Option D</label><input id="a4"></div></div>
+<label for="correct">Correct answer</label><select id="correct"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
+<div class="actions"><button id="saveQuestion">Save question</button><button class="secondary" id="clearForm">Clear form</button></div>
+<div class="barline"></div><h3>Saved custom questions</h3><label for="customFilter">View grade</label><select id="customFilter"><option value="1">Grade 1</option><option value="2">Grade 2</option><option value="3">Grade 3</option><option value="4">Grade 4</option><option value="5">Grade 5</option><option value="6">Grade 6</option><option value="7">Grade 7</option><option value="8">Grade 8</option></select>
+<div id="customList"></div><div class="barline"></div><h3>Admin replay</h3><p class="hint">This replay control is available only inside the password-protected Admin Question Bank.</p><div class="actions"><button class="gold" id="adminPlay">▶ Admin Play</button></div></div>
+</section>
+
+</main>
+
+<div id="resultSharePicker" role="dialog" aria-modal="true" aria-labelledby="sharePickerTitle">
+ <div class="shareCard">
+  <h2 id="sharePickerTitle">Share My Result</h2>
+  <p class="hint">Tap below to open WhatsApp with your result already filled in.</p>
+  <button type="button" class="shareChoice" id="shareToSouravWhatsApp">
+   <span class="waIcon">◉</span><span><b>Sourav Blitz Quiz Competition</b><br><span class="small">WhatsApp group</span></span>
+  </button>
+  <p class="hint" style="margin-top:12px">Choose your Sourav Blitz group in WhatsApp, then tap the green Send button.</p>
+  <div class="actions"><button type="button" class="secondary" id="closeSharePicker">Cancel</button></div>
+ </div>
+</div>
+
+<script>
+
+// The quiz opens directly. Only the Admin Question Bank asks for this password.
+// This is a simple in-page lock, not strong security; do not use it for sensitive data.
+const ADMIN_PASSWORD = "270514";
+const PLAYER_ATTEMPT_KEY = "sbPlayerAttemptCompleted_20261206";
+let adminSignedIn = false;
+let adminPlayMode = false;
+// Admin access is granted only after entering the Admin Question Bank password. Each admin play is a single authorized run; replay requires returning to the password-protected area.
+
+const base={
+1:[
+["Which number comes just before 18?", ["16", "17", "19", "20"], 1],
+["Which number has 2 tens and 4 ones?", ["42", "24", "204", "14"], 1],
+["Which is the greatest number?", ["35", "53", "30", "45"], 1],
+["How many sides does a square have?", ["3", "4", "5", "6"], 1],
+["Which shape has no corners?", ["Triangle", "Rectangle", "Circle", "Square"], 2],
+["Complete the pattern: 2, 4, 6, __.", ["7", "8", "9", "10"], 1],
+["A ribbon is 8 cm long. Another is 5 cm long. Which is longer?", ["The 5 cm ribbon", "The 8 cm ribbon", "Both are equal", "Cannot tell"], 1],
+["How many days are there in a week?", ["5", "6", "7", "8"], 2],
+["Which object is usually the heaviest?", ["Pencil", "Eraser", "School bag", "Leaf"], 2],
+["You have ₹10 and spend ₹4. How much is left?", ["₹4", "₹5", "₹6", "₹7"], 2],
+["Which number is between 26 and 28?", ["25", "27", "29", "30"], 1],
+["How many corners does a triangle have?", ["2", "3", "4", "5"], 1],
+["Which is a pair of the same number of objects?", ["3 and 5", "4 and 4", "2 and 6", "1 and 3"], 1],
+["What time is shown when the short hand is at 3 and the long hand is at 12?", ["12 o'clock", "3 o'clock", "6 o'clock", "9 o'clock"], 1],
+["Which group has more objects: 6 stars or 4 stars?", ["6 stars", "4 stars", "Both equal", "Neither"], 0],
+],
+2:[
+["What is the place value of 5 in  fifty-two (52)?", ["5", "2", "50", "500"], 2],
+["Which number is the smallest?", ["208", "280", "82", "820"], 2],
+["What is 46 + 20?", ["56", "66", "76", "86"], 1],
+["What is 73 − 30?", ["33", "43", "53", "63"], 1],
+["There are 4 bags with 2 apples in each. How many apples are there?", ["6", "8", "10", "12"], 1],
+["What is 12 shared equally among 3 children?", ["3 each", "4 each", "5 each", "6 each"], 1],
+["Which number is odd?", ["24", "36", "41", "58"], 2],
+["Complete the pattern: 5, 10, 15, __.", ["18", "19", "20", "25"], 2],
+["How many centimetres make 1 metre?", ["10", "50", "100", "1000"], 2],
+["Which is the best unit to measure the length of a pencil?", ["Kilometre", "Metre", "Centimetre", "Litre"], 2],
+["How many months are there in one year?", ["10", "11", "12", "13"], 2],
+["A toy costs ₹25. You pay ₹30. How much change should you get?", ["₹3", "₹5", "₹10", "₹15"], 1],
+["Which shape has 4 equal sides and 4 corners?", ["Circle", "Square", "Triangle", "Oval"], 1],
+["How many right angles does a rectangle have?", ["1", "2", "3", "4"], 3],
+["What is one-half of 18?", ["7", "8", "9", "10"], 2],
+],
+3:[
+["What is the value of 6 in 364?", ["6", "60", "600", "64"], 1],
+["Which number is greatest?", ["407", "470", "704", "740"], 3],
+["What is 235 + 124?", ["349", "359", "369", "379"], 1],
+["What is 500 − 275?", ["215", "225", "235", "245"], 1],
+["What is 7 × 6?", ["36", "40", "42", "48"], 2],
+["What is 48 ÷ 6?", ["6", "7", "8", "9"], 2],
+["Which fraction shows one out of four equal parts?", ["1/2", "1/3", "1/4", "4/1"], 2],
+["How many millilitres make 1 litre?", ["10", "100", "500", "1000"], 3],
+["A class starts at 9:00 and ends at 10:00. How long is it?", ["30 minutes", "45 minutes", "1 hour", "2 hours"], 2],
+["Which unit is suitable for the mass of a watermelon?", ["Gram", "Kilogram", "Centimetre", "Litre"], 1],
+["How many sides does a pentagon have?", ["4", "5", "6", "7"], 1],
+["A rectangle is 6 cm long and 3 cm wide. What is its perimeter?", ["9 cm", "12 cm", "18 cm", "20 cm"], 2],
+["Complete the number pattern: 3, 6, 12, 24, __.", ["30", "36", "42", "48"], 3],
+["A book costs ₹35. What is the cost of 2 books?", ["₹60", "₹65", "₹70", "₹75"], 2],
+["Which number is divisible by 2?", ["35", "47", "58", "61"], 2],
+],
+4:[
+["What is the place value of 7 in 5,742?", ["7", "70", "700", "7000"], 2],
+["Which is the expanded form of 3,406?", ["3000 + 400 + 6", "300 + 40 + 6", "3000 + 40 + 6", "3000 + 400 + 60"], 0],
+["What is 248 × 3?", ["624", "714", "744", "784"], 2],
+["What is 936 ÷ 9?", ["104", "106", "114", "124"], 0],
+["Which fraction is equivalent to 3/4?", ["2/4", "4/6", "6/8", "3/8"], 2],
+["What is 2.5 + 1.3?", ["3.5", "3.8", "4.0", "4.8"], 1],
+["A rectangle is 8 cm long and 5 cm wide. What is its area?", ["13 cm²", "26 cm²", "40 cm²", "80 cm²"], 2],
+["What is the perimeter of a square with side 7 cm?", ["14 cm", "21 cm", "28 cm", "49 cm"], 2],
+["How many degrees are in a right angle?", ["45°", "90°", "180°", "360°"], 1],
+["Which pair of lines never meet, even when extended?", ["Intersecting lines", "Parallel lines", "Curved lines", "Perpendicular lines"], 1],
+["Which number is a factor of 24?", ["5", "7", "8", "10"], 2],
+["What is the next multiple of 6 after 24?", ["26", "28", "30", "32"], 2],
+["How many lines of symmetry does a square have?", ["1", "2", "3", "4"], 3],
+["A train leaves at 2:15 and arrives at 3:00. How long is the journey?", ["30 minutes", "45 minutes", "1 hour", "1 hour 15 minutes"], 1],
+["The marks are 4, 6 and 8. What is their average?", ["5", "6", "7", "8"], 1],
+],
+5:[
+["What is the value of 8 in 48,216?", ["8", "80", "800", "8,000"], 3],
+["Which is the smallest common multiple of 4 and 6?", ["8", "10", "12", "24"], 2],
+["Which of these is a prime number?", ["21", "27", "29", "33"], 2],
+["What is 3/5 + 1/5?", ["2/5", "3/5", "4/5", "4/10"], 2],
+["Which decimal is equal to 3/10?", ["0.03", "0.3", "3.0", "30.0"], 1],
+["What is 2.75 + 1.20?", ["3.85", "3.95", "4.05", "4.15"], 1],
+["What is 25% of 80?", ["10", "15", "20", "25"], 2],
+["A rectangle has length 9 cm and width 4 cm. What is its area?", ["13 cm²", "26 cm²", "36 cm²", "40 cm²"], 2],
+["How many cubic centimetres are in a cube measuring 2 cm on each side?", ["6 cm³", "8 cm³", "10 cm³", "12 cm³"], 1],
+["What is the perimeter of a rectangle 7 cm by 3 cm?", ["10 cm", "14 cm", "20 cm", "21 cm"], 2],
+["Which angle is greater than 90° but less than 180°?", ["Acute", "Right", "Obtuse", "Straight"], 2],
+["A map scale says 1 cm represents 5 km. What distance does 3 cm represent?", ["8 km", "10 km", "15 km", "20 km"], 2],
+["What is the mean of 5, 7 and 9?", ["6", "7", "8", "9"], 1],
+["What is 1/4 of 100?", ["20", "25", "40", "50"], 1],
+["How many faces does a cube have?", ["4", "6", "8", "12"], 1],
+],
+6:[
+["Which of these is an integer?", ["2.5", "−7", "1/3", "0.8"], 1],
+["What is (−8) + 5?", ["−13", "−3", "3", "13"], 1],
+["What is the HCF of 12 and 18?", ["2", "3", "6", "9"], 2],
+["What is the LCM of 4 and 6?", ["8", "10", "12", "24"], 2],
+["Which fraction is equivalent to 3/5?", ["6/10", "5/6", "3/10", "9/10"], 0],
+["What is 2.4 × 10?", ["2.4", "12", "24", "240"], 2],
+["Simplify the ratio 8:12.", ["2:3", "3:2", "4:3", "8:3"], 0],
+["If x + 9 = 15, what is x?", ["4", "5", "6", "7"], 2],
+["Which is a prime number?", ["21", "23", "27", "33"], 1],
+["What is the perimeter of a triangle with sides 5 cm, 6 cm and 7 cm?", ["11 cm", "16 cm", "18 cm", "20 cm"], 2],
+["What is the area of a rectangle 8 cm by 4 cm?", ["12 cm²", "24 cm²", "32 cm²", "36 cm²"], 2],
+["How many lines of symmetry does an equilateral triangle have?", ["1", "2", "3", "4"], 2],
+["Which angle is acute?", ["45°", "90°", "120°", "180°"], 0],
+["A shop sold 4, 6 and 8 notebooks over three days. What was the mean sold per day?", ["5", "6", "7", "8"], 1],
+["What is the value of 3² + 2²?", ["10", "12", "13", "15"], 2],
+],
+7:[
+["Which is the greatest rational number?", ["−1/2", "−3/4", "−1/4", "−1"], 2],
+["What is (−6) × (−3)?", ["−18", "−9", "9", "18"], 3],
+["Solve: x − 5 = 9.", ["4", "9", "14", "15"], 2],
+["Simplify: 4a + 3a − 2a.", ["5a", "7a", "9a", "5a²"], 0],
+["Two angles of a triangle are 45° and 65°. What is the third angle?", ["60°", "70°", "80°", "90°"], 1],
+["If one angle on a straight line is 125°, what is the other angle?", ["45°", "55°", "65°", "75°"], 1],
+["What is 20% of 150?", ["20", "25", "30", "35"], 2],
+["A shirt marked ₹500 is sold at a 10% discount. What is the sale price?", ["₹400", "₹450", "₹475", "₹490"], 1],
+["What is the area of a parallelogram with base 8 cm and height 5 cm?", ["13 cm²", "26 cm²", "40 cm²", "80 cm²"], 2],
+["What is the circumference of a circle with diameter 14 cm? Use π = 22/7.", ["22 cm", "44 cm", "66 cm", "88 cm"], 1],
+["Which is the next power of 2 after 2³?", ["2⁴", "2⁵", "3²", "4²"], 0],
+["What is the mean of 6, 8, 10 and 12?", ["8", "9", "10", "11"], 1],
+["If 3 pens cost ₹45, what is the cost of 1 pen?", ["₹10", "₹12", "₹15", "₹18"], 2],
+["Which pair of quantities is in direct proportion?", ["More items at same price per item, higher total cost", "More workers, less time for same job", "More speed, less time for fixed distance", "More taps, less time to fill a tank"], 0],
+["What is the value of 5⁰?", ["0", "1", "5", "10"], 1],
+],
+8:[
+["What is the square root of 144?", ["10", "11", "12", "14"], 2],
+["What is the cube of 3?", ["9", "18", "27", "36"], 2],
+["Which number is rational?", ["√2", "π", "−5/8", "√7"], 2],
+["What is 2⁵ × 2²?", ["2⁷", "2¹⁰", "2³", "4⁷"], 0],
+["Solve: 3x + 4 = 19.", ["3", "4", "5", "6"], 2],
+["What is the sum of the interior angles of a quadrilateral?", ["180°", "270°", "360°", "540°"], 2],
+["A right triangle has legs 3 cm and 4 cm. What is the hypotenuse?", ["5 cm", "6 cm", "7 cm", "8 cm"], 0],
+["What is 15% of 200?", ["15", "20", "30", "35"], 2],
+["If 4 notebooks cost ₹60, what is the cost of 7 notebooks at the same rate?", ["₹90", "₹100", "₹105", "₹120"], 2],
+["Expand: 3(x + 4).", ["3x + 4", "3x + 7", "3x + 12", "x + 12"], 2],
+["What is the area of a trapezium with parallel sides 6 cm and 10 cm and height 4 cm?", ["16 cm²", "24 cm²", "32 cm²", "40 cm²"], 2],
+["A bag has 3 red and 2 blue balls. What is the probability of picking a blue ball?", ["2/5", "3/5", "1/2", "1/5"], 0],
+["Which is a perfect square?", ["48", "64", "72", "80"], 1],
+["Simplify the ratio 18:24.", ["2:3", "3:4", "4:3", "6:8"], 1],
+["The marks are 12, 15, 18 and 15. What is the mode?", ["12", "15", "16", "18"], 1],
+],
+};
+const $=id=>document.getElementById(id);let players=[],pi=0,qi=0,score=0,locked=false,tick=null,left=15,sound=true,roundCount=15,roundResults=[];
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch(e){return d}},put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Question edits are saved in this browser.
+let customCache=get("sbCustom",{});
+function custom(){return customCache}
+async function adminLogin(){
+ // Always ask again whenever the Admin Question Bank is opened.
+ adminSignedIn=false;
+ const password=prompt("Admin password:");
+ if(password===null)return false;
+ if(password===ADMIN_PASSWORD){adminSignedIn=true;return true;}
+ alert("Incorrect admin password.");return false;
+}
+async function loadCloudQuestions(){
+ if(!adminSignedIn)return;
+ customCache=get("sbCustom",{});renderCustom();
+}
+async function saveCloudQuestions(){
+ if(!adminSignedIn)return;
+ put("sbCustom",customCache);
+}
+function pool(g){
+ const grade=String(g);
+ const saved=custom();
+ const extras=saved && typeof saved==="object" && Array.isArray(saved[grade]) ? saved[grade] : [];
+ const questions=Array.isArray(base[grade]) ? base[grade] : [];
+ return [...questions,...extras].filter(q=>Array.isArray(q) && q.length>=3 && Array.isArray(q[1]) && q[1].length>=4);
+}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=async()=>{
+ if(b.dataset.tab==="admin"){
+  if(!(await adminLogin()))return;
+  await loadCloudQuestions();
+ } else {
+  // Preserve the authorized admin replay when moving to Competition.
+  // Otherwise a tab tap can accidentally turn the admin attempt into a player attempt.
+  if(!adminPlayMode) adminSignedIn=false;
+ }
+ document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));
+ document.querySelectorAll(".tabpage").forEach(x=>x.classList.toggle("hidden",x.id!==b.dataset.tab));
+});
+
+function beep(freq=650,dur=.12){if(!sound)return;try{let c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=freq;o.connect(g);g.connect(c.destination);g.gain.value=.06;o.start();o.stop(c.currentTime+dur);o.onended=()=>c.close()}catch(e){}}
+$("soundToggle").onclick=()=>{sound=!sound;$("soundToggle").textContent=sound?"🔊 Sound on":"🔇 Sound off"};
+$("fullscreen").onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()};
+let lastStartActivation=0;
+function startQuiz(){
+ const now=Date.now();
+ if(now-lastStartActivation<700)return;
+ lastStartActivation=now;
+ try{
+  const n=$("pname").value.trim();
+  if(!n){alert("Please enter one player's name.");$("pname").focus();lastStartActivation=0;return;}
+
+  // Check the one-attempt rule, but do not consume the attempt until the quiz is completed.
+  if(!adminPlayMode){
+   let alreadyUsed=false;
+   try{alreadyUsed=localStorage.getItem(PLAYER_ATTEMPT_KEY)==="yes";}
+   catch(storageReadError){
+    try{alreadyUsed=sessionStorage.getItem(PLAYER_ATTEMPT_KEY)==="yes";}
+    catch(sessionReadError){alreadyUsed=false;}
+   }
+   if(alreadyUsed){alert("This browser has already completed its one player quiz attempt.");lastStartActivation=0;return;}
+  }
+
+  const grade=String($("pgrade").value);
+  const available=pool(grade);
+  if(!available.length)throw new Error("No questions are available for this grade.");
+
+  players=[{name:n,grade:+grade}];
+  roundCount=15;roundResults=[];pi=0;
+  $("setup").classList.add("hidden");
+  $("finish").classList.add("hidden");
+  $("game").classList.remove("hidden");
+  beginPlayer();
+ }catch(err){
+  $("game").classList.add("hidden");
+  $("setup").classList.remove("hidden");
+  alert("The quiz could not start: "+(err&&err.message?err.message:"Please try again."));
+  lastStartActivation=0;
+ }
+}
+const startButton=$("start");
+startButton.type="button";
+startButton.onclick=startQuiz;
+function beginPlayer(){qi=0;score=0;showQ()}
+function showQ(){clearInterval(tick);locked=false;left=+$("seconds").value;$("clock").textContent=left;$("clock").classList.remove("urgent");$("next").disabled=true;
+let p=players[pi],qs=pool(p.grade),q=qs[qi%qs.length];$("playerNow").textContent=`${p.name} · Grade ${p.grade}`;$("qNow").textContent=`Question ${qi+1} / ${roundCount}`;$("progress").style.width=`${qi/roundCount*100}%`;$("qtext").textContent=q[0];$("feedback").textContent="";
+$("opts").innerHTML=q[1].map((v,i)=>`<button class="option" data-i="${i}">${"ABCD"[i]}. ${esc(v)}</button>`).join("");document.querySelectorAll(".option").forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+tick=setInterval(()=>{left--;$("clock").textContent=left;if(left<=5)$("clock").classList.add("urgent");if(left<=0)answer(-1);},1000);}
+function answer(ch){if(locked)return;locked=true;clearInterval(tick);let q=pool(players[pi].grade)[qi%pool(players[pi].grade).length],key=q[2];document.querySelectorAll(".option").forEach((b,i)=>{b.disabled=true;if(i===key)b.classList.add("correct");if(i===ch&&ch!==key)b.classList.add("wrong")});
+if(ch===key){score+=10;$("feedback").textContent="⚡ Brilliant! +10 points";$("feedback").style.color="#13834a";beep(850,.18)}else{$("feedback").textContent=ch===-1?"⏰ Time's up!":"Good try! Correct answer: "+q[1][key];$("feedback").style.color="#b91c1c";beep(220,.2)}
+$("next").disabled=false;$("next").textContent=qi===roundCount-1?"Finish quiz":"Next question →";}
+$("next").onclick=async()=>{if(!locked)return;if(qi<roundCount-1){qi++;showQ();return}let r={name:players[0].name,grade:players[0].grade,score};roundResults=[r];clearInterval(tick);$("game").classList.add("hidden");
+ if(!adminPlayMode){
+  try{localStorage.setItem(PLAYER_ATTEMPT_KEY,"yes");}
+  catch(storageWriteError){try{sessionStorage.setItem(PLAYER_ATTEMPT_KEY,"yes");}catch(sessionWriteError){}}
+ }
+ adminSignedIn=false;adminPlayMode=false;showWinners()};
+function showWinners(){let sorted=[...roundResults].sort((a,b)=>b.score-a.score),w=sorted[0];$("winnerText").textContent=w?`${w.name} from Grade ${w.grade} wins with ${w.score} points!`:"Competition finished.";let top=sorted.slice(0,3);$("podium").innerHTML=top.length?top.map((r,i)=>`<div class="pod ${i===0?"first":i===1?"second":"third"}">${["🥇","🥈","🥉"][i]}<br>${esc(r.name)}<br><span class="small">${r.score} pts</span></div>`).join(""):"";$("shareResult").classList.remove("hidden");$("shareStatus").textContent="Your quiz attempt is over. Share your result, then close this website.";beep(980,.35);$("finish").classList.remove("hidden")}
+$("shareResult").onclick=()=>{
+ if(!roundResults[0])return;
+ $("resultSharePicker").classList.add("show");
+};
+$("closeSharePicker").onclick=()=>$("resultSharePicker").classList.remove("show");
+$("shareToSouravWhatsApp").onclick=async()=>{
+ const r=roundResults[0];if(!r)return;
+ const message=`🏆 SOURAV BLITZ QUIZ CHAMPIONSHIP\nPlayer: ${r.name}\nGrade: ${r.grade}\nScore: ${r.score} / ${roundCount*10} points\nCongratulations!`;
+ const groupLink="https://chat.whatsapp.com/Ftxc4ljNHiN5oNWKIfnZql?s=cl&p=a&iam=2";
+ $("resultSharePicker").classList.remove("show");
+ // Copy the result first, while the button tap still has clipboard permission, then open the group invite directly.
+ let copied=false;
+ try{
+  if(navigator.clipboard && window.isSecureContext){
+   await navigator.clipboard.writeText(message);copied=true;
+  }
+ }catch(err){}
+ if(!copied){
+  const helper=document.createElement("textarea");helper.value=message;helper.setAttribute("readonly","");helper.style.position="fixed";helper.style.opacity="0";document.body.appendChild(helper);helper.select();
+  try{copied=document.execCommand("copy");}catch(err){}
+  helper.remove();
+ }
+ $("shareStatus").textContent=copied?"Result copied. WhatsApp group is opening. Join if needed, paste the result in the group message box, and tap Send.":"WhatsApp group is opening. If the result was not copied, copy it from the prompt after opening the group.";
+ if(!copied)window.prompt("Copy your quiz result, then join the WhatsApp group and paste it:",message);
+ window.location.href=groupLink;
+};
+$("adminPlay").onclick=async()=>{
+ // Re-check the password even if the Admin Question Bank was left open on screen.
+ if(!(await adminLogin()))return;
+ adminPlayMode=true;
+ // Admin Play is only available after a fresh password check.
+ document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.tab==="competition"));
+ document.querySelectorAll(".tabpage").forEach(x=>x.classList.toggle("hidden",x.id!=="competition"));
+ $("finish").classList.add("hidden");$("game").classList.add("hidden");$("setup").classList.remove("hidden");
+ $("pname").value="";$("pname").focus();
+};
+function renderCustom(){let g=$("customFilter").value,arr=custom()[g]||[];$("customList").innerHTML=arr.length?arr.map((q,i)=>`<div class="leader"><span class="rank">${i+1}.</span><span><b>${esc(q[0])}</b><br><span class="small">Answer: ${"ABCD"[q[2]]}. ${esc(q[1][q[2]])}</span></span><button class="danger" data-del="${i}">Delete</button></div>`).join(""):'<p class="muted">No custom questions saved for this grade yet.</p>';document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{let c=custom();c[g].splice(+b.dataset.del,1);customCache=c;put("sbCustom",c);saveCloudQuestions();renderCustom()})}
+$("customFilter").onchange=renderCustom;
+$("saveQuestion").onclick=()=>{let g=$("agrade").value,q=$("questionInput").value.trim(),opts=[1,2,3,4].map(n=>$("a"+n).value.trim()),k=+$("correct").value;if(!q||opts.some(x=>!x))return alert("Please fill in the question and all four options.");let c=custom();c[g]=c[g]||[];c[g].push([q,opts,k]);customCache=c;put("sbCustom",c);saveCloudQuestions();$("questionInput").value="";[1,2,3,4].forEach(n=>$("a"+n).value="");renderCustom();alert("Question saved!");};
+$("clearForm").onclick=()=>{$("questionInput").value="";[1,2,3,4].forEach(n=>$("a"+n).value="")};
+$("adminLogout").onclick=async()=>{adminSignedIn=false;adminPlayMode=false;alert("Admin signed out.");document.querySelector('[data-tab="competition"]').click();};
+</script>
+</body></html>
